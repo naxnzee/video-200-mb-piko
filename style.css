@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(160deg, #ffd1dc, #fff);
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  padding: 30px;
+  text-align: center;
+}
+
+.page.active {
+  display: block;
+  animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+  color: #ff4f9a;
+  text-shadow: 0 6px 15px rgba(255, 79, 154, 0.4);
+  animation: float 3s infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.subtitle {
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #ff69b4;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ff85c1;
+}
+
+.gif {
+  width: 180px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.video {
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto;
+  border-radius: 16px;
+}
+
+.gallery {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* CARD DASAR */
+.photo-card {
+  max-width: 70%;
+  background: white;
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+/* MUNCUL */
+.photo-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ZIG-ZAG + MIRING */
+.photo-card.left {
+  align-self: flex-start;
+  transform: rotate(-2deg) translateY(30px);
+}
+
+.photo-card.right {
+  align-self: flex-end;
+  transform: rotate(2deg) translateY(30px);
+}
+
+.photo-card.left.show,
+.photo-card.right.show {
+  transform: rotate(0deg) translateY(0);
+}
+
+/* FOTO */
+.photo-card img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+
+/* TEKS */
+.photo-card p {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* KHUSUS ANDROID */
+@media (max-width: 480px) {
+  .photo-card {
+    max-width: 78%;
+  }
+}
+
+/* OVERLAY BACKGROUND */
+.floating-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* item melayang */
+.floating-bg::before,
+.floating-bg::after {
+  content: "💖";
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 12s linear infinite;
+  opacity: 0.5;
+}
+
+.floating-bg::after {
+  content: "🌸";
+  left: 60%;
+  animation-duration: 16s;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -10%;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    bottom: 110%;
+    transform: translateX(-40px) rotate(360deg);
+  }
+}
+
+/* pastikan konten di atas overlay */
+.page {
+  position: relative;
+  z-index: 2;
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 6px;
+  height: 10px;
+  background: pink;
+  opacity: 0.7;
+  animation: fall linear forwards;
+  z-index: 3;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
